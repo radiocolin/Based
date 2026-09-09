@@ -235,7 +235,8 @@ class CurrentStateView: UIView {
         with linescore: Linescore,
         pitches: [PitchEvent]? = nil,
         gameData: GameData? = nil,
-        hasActiveAtBat: Bool = true
+        hasActiveAtBat: Bool = true,
+        supportsPitchLocation: Bool = true
     ) {
         let state = linescore.inningState?.lowercased() ?? "---"
         let outs = linescore.outs ?? 0
@@ -379,7 +380,11 @@ class CurrentStateView: UIView {
             effectivePitches = linescore.currentPitches ?? []
         }
 
-        let showPitchTrack = effectivePitches.hasLocationData
+        // Keep the box visible (even empty) for leagues that support pitch
+        // location whenever there's an in-progress at-bat sequence, so the
+        // column layout doesn't collapse between batters. Only true breaks
+        // (mid/end inning) or leagues without location data (e.g. WPBL) hide it.
+        let showPitchTrack = supportsPitchLocation && !isBreak
         pitchTrackView.isHidden = !showPitchTrack
         pitchTrackWidthConstraint?.constant = showPitchTrack ? 82 : 0
         pitchTrackView.configure(with: effectivePitches)

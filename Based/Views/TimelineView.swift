@@ -164,8 +164,8 @@ class TimelineView: UIView {
         }
     }
     
-    func configureLiveState(linescore: Linescore, pitches: [PitchEvent]?, gameData: GameData?, hasActiveAtBat: Bool = true) {
-        liveStateView.configure(with: linescore, pitches: pitches, gameData: gameData, hasActiveAtBat: hasActiveAtBat)
+    func configureLiveState(linescore: Linescore, pitches: [PitchEvent]?, gameData: GameData?, hasActiveAtBat: Bool = true, supportsPitchLocation: Bool = true) {
+        liveStateView.configure(with: linescore, pitches: pitches, gameData: gameData, hasActiveAtBat: hasActiveAtBat, supportsPitchLocation: supportsPitchLocation)
     }
     
     private func buildLiveHeader() {

@@ -1,5 +1,11 @@
 New in this build:
 
+Live-state fix: on MLB games, the pitch-location box (the strike zone panel in the bottom live bar and the Live tab) used to disappear for a moment between batters, which collapsed its column and pushed the inning/weather text out of alignment with a stray divider running through it. The box now stays in place — empty — until the next batter steps in. WPBL, which never carries pitch-location data, still correctly omits the box entirely.
+
+-----
+
+New in version 1.5.2, previous build:
+
 Scorecard fix: on the compact grid, extra-innings' automatic runner (the "Z" entry, placed on base to start the inning) used to spawn its own stray column — usually because that runner is the same batter who made the last out of the previous half-inning — permanently misaligning that batter's later at-bats from the rest of the lineup. It's now folded into that batter's previous at-bat cell as a small "Z" marker on second base instead. That play's description now also notes which inning the runner started, so tapping the cell explains the marker instead of just showing it.
 
 Lineup fix: older, pre-2022 non-DH games routinely cycle several relief pitchers through a single batting-order slot without any of them ever actually batting. Each one used to get its own scorecard row; a batter with zero plate appearances is now omitted from the lineup instead.

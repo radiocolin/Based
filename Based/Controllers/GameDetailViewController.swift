@@ -63,6 +63,7 @@ class GameDetailViewController: UIViewController, ScorecardViewDelegate, GameUpd
     private let advisoryCloseBtn = UIButton(type: .system)
     
     private let viewModel: GameDetailViewModel
+    private let league: League
     private lazy var exportCoordinator = ScorecardExportCoordinator(viewController: self)
 
     private weak var liveDetailVC: AtBatDetailViewController?
@@ -89,6 +90,7 @@ class GameDetailViewController: UIViewController, ScorecardViewDelegate, GameUpd
     private let hiddenSegmentedTopInset: CGFloat = -48
 
     init(game: LeagueGame) {
+        self.league = game.league
         let provider = LeagueRegistry.shared.provider(for: game.league)
         let dataSource = provider.makeGameDetailDataSource(gameID: game.id)
         self.viewModel = GameDetailViewModel(
@@ -875,8 +877,8 @@ class GameDetailViewController: UIViewController, ScorecardViewDelegate, GameUpd
         let awayId = Int(viewModel.awayTeamID)
         let homeId = Int(viewModel.homeTeamID)
         gameHeaderView.configure(with: linescore, awayNameOverride: awayName, homeNameOverride: homeName, awayId: awayId, homeId: homeId, isFinal: isFinal)
-        currentStateView.configure(with: linescore, pitches: livePitches, gameData: gameData, hasActiveAtBat: hasCurrentAtBat)
-        timelineView.configureLiveState(linescore: linescore, pitches: livePitches, gameData: gameData, hasActiveAtBat: hasCurrentAtBat)
+        currentStateView.configure(with: linescore, pitches: livePitches, gameData: gameData, hasActiveAtBat: hasCurrentAtBat, supportsPitchLocation: league.supportsPitchLocation)
+        timelineView.configureLiveState(linescore: linescore, pitches: livePitches, gameData: gameData, hasActiveAtBat: hasCurrentAtBat, supportsPitchLocation: league.supportsPitchLocation)
         updateGameInfo()
         updateTimelineFooter()
         updatePlaceholderVisibility()
